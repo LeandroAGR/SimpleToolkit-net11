@@ -99,8 +99,8 @@ public class IconHandler : ViewHandler<Icon, WBorder>, IElementHandler
 
     public static void MapTintColor(IconHandler handler, Icon icon)
     {
-        UpdateIconSourceDefaults(handler, icon, handler.iconElement.IconSource);
+        UpdateIconSourceDefaults(handler, icon, handler.iconElement?.IconSource);
 
-        handler.iconElement.Foreground = icon.TintColor?.ToPlatform();
+        handler.iconElement?.Foreground = icon.TintColor?.ToPlatform();
     }
 }

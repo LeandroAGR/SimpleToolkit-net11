@@ -45,22 +45,38 @@ This section contains details about each project upgrade and modifications that 
 #### SimpleToolkit.Core modifications
 
 Project properties changes:
+<<<<<<< HEAD
+  - Target frameworks should be changed from `net9.0;net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0` to `net10.0;net10.0-android;net10.0-ios;net10.0-maccatalyst;net10.0-windows10.0.19041.0;net10.0-windows`
+=======
   - Target frameworks should be changed from `net9.0;net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0` to `net9.0;net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0;net10.0-windows`
+>>>>>>> a2658fc (Fix XML declaration encoding inconsistencies)
 
 #### SimpleToolkit.SimpleShell modifications
 
 Project properties changes:
+<<<<<<< HEAD
+  - Target frameworks should be changed from `net9.0;net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0` to `net10.0;net10.0-android;net10.0-ios;net10.0-maccatalyst;net10.0-windows10.0.19041.0;net10.0-windows`
+=======
   - Target frameworks should be changed from `net9.0;net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0` to `net9.0;net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0;net10.0-windows`
+>>>>>>> a2658fc (Fix XML declaration encoding inconsistencies)
 
 #### SimpleToolkit.SimpleShell.Controls modifications
 
 Project properties changes:
+<<<<<<< HEAD
+  - Target frameworks should be changed from `net9.0;net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0` to `net10.0;net10.0-android;net10.0-ios;net10.0-maccatalyst;net10.0-windows10.0.19041.0;net10.0-windows`
+=======
   - Target frameworks should be changed from `net9.0;net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0` to `net9.0;net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0;net10.0-windows`
+>>>>>>> a2658fc (Fix XML declaration encoding inconsistencies)
 
 #### Sample.Core modifications
 
 Project properties changes:
+<<<<<<< HEAD
+  - Target frameworks should be changed from `net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0` to `net10.0-android;net10.0-ios;net10.0-maccatalyst;net10.0-windows10.0.19041.0;net10.0-windows`
+=======
   - Target frameworks should be changed from `net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0` to `net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0;net10.0-windows`
+>>>>>>> a2658fc (Fix XML declaration encoding inconsistencies)
 
 NuGet packages changes:
   - Microsoft.Extensions.Logging.Debug should be updated from `9.0.0` to `10.0.0` (*recommended for .NET 10.0*)
@@ -68,7 +84,11 @@ NuGet packages changes:
 #### Sample.SimpleShellSharpnadoTabs modifications
 
 Project properties changes:
+<<<<<<< HEAD
+  - Target frameworks should be changed from `net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0` to `net10.0-android;net10.0-ios;net10.0-maccatalyst;net10.0-windows10.0.19041.0;net10.0-windows`
+=======
   - Target frameworks should be changed from `net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0` to `net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0;net10.0-windows`
+>>>>>>> a2658fc (Fix XML declaration encoding inconsistencies)
 
 NuGet packages changes:
   - Microsoft.Extensions.Logging.Debug should be updated from `9.0.0` to `10.0.0` (*recommended for .NET 10.0*)
@@ -76,7 +96,11 @@ NuGet packages changes:
 #### Sample.SimpleShellTopBar modifications
 
 Project properties changes:
+<<<<<<< HEAD
+  - Target frameworks should be changed from `net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0` to `net10.0-android;net10.0-ios;net10.0-maccatalyst;net10.0-windows10.0.19041.0;net10.0-windows`
+=======
   - Target frameworks should be changed from `net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0` to `net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0;net10.0-windows`
+>>>>>>> a2658fc (Fix XML declaration encoding inconsistencies)
 
 NuGet packages changes:
   - Microsoft.Extensions.Logging.Debug should be updated from `9.0.0` to `10.0.0` (*recommended for .NET 10.0*)
@@ -84,7 +108,11 @@ NuGet packages changes:
 #### Sample.SimpleShell modifications
 
 Project properties changes:
+<<<<<<< HEAD
+  - Target frameworks should be changed from `net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0` to `net10.0-android;net10.0-ios;net10.0-maccatalyst;net10.0-windows10.0.19041.0;net10.0-windows`
+=======
   - Target frameworks should be changed from `net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0` to `net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0;net10.0-windows`
+>>>>>>> a2658fc (Fix XML declaration encoding inconsistencies)
 
 NuGet packages changes:
   - Microsoft.Extensions.Logging.Debug should be updated from `9.0.0` to `10.0.0` (*recommended for .NET 10.0*)
@@ -92,4 +120,8 @@ NuGet packages changes:
 #### Playground.Original modifications
 
 Project properties changes:
+<<<<<<< HEAD
+  - Target frameworks should be changed from `net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0` to `net10.0-android;net10.0-ios;net10.0-maccatalyst;net10.0-windows10.0.19041.0;net10.0-windows`
+=======
   - Target frameworks should be changed from `net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0` to `net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.19041.0;net10.0-windows`
+>>>>>>> a2658fc (Fix XML declaration encoding inconsistencies)

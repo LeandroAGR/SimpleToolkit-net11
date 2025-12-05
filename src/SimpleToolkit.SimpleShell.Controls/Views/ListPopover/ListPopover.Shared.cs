@@ -217,9 +217,6 @@ public partial class ListPopover : Popover, IListPopover
 
         scrollView.Scrolled += ScrollViewScrolled;
 
-        CompressedLayout.SetIsHeadless(rootGrid, true);
-        CompressedLayout.SetIsHeadless(stackLayout, true);
-
         Content = rootBorder;
     }
 
@@ -302,8 +299,6 @@ public partial class ListPopover : Popover, IListPopover
         button.Content = innerGrid;
 
         SemanticProperties.SetDescription(button, item.Title);
-
-        CompressedLayout.SetIsHeadless(innerGrid, true);
 
         return button;
     }

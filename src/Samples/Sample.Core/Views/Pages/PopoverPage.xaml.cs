@@ -13,6 +13,6 @@ public partial class PopoverPage : ContentPage
 	{
 		var button = sender as Button;
 
-		button.ShowAttachedPopover();
+		button?.ShowAttachedPopover();
 	}
 }

@@ -316,8 +316,6 @@ public partial class TabBar : ContentView, IView, ITabBar
 
         SwapScrollView();
 
-        CompressedLayout.SetIsHeadless(rootGrid, true);
-
         Content = rootGrid;
     }
 
@@ -388,9 +386,6 @@ public partial class TabBar : ContentView, IView, ITabBar
         button.Content = grid;
 
         SemanticProperties.SetDescription(button, item.Title);
-
-        CompressedLayout.SetIsHeadless(stackLayout, true);
-        CompressedLayout.SetIsHeadless(grid, true);
 
         return button;
     }

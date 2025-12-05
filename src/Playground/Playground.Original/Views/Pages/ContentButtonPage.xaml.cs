@@ -16,7 +16,7 @@ namespace Playground.Original.Views.Pages
         {
             InitializeComponent();
 
-            contentButton.Command = new Command(parameter => DisplayAlert("Command", "Executed", "OK"), parameter => parameter is null || (bool)parameter);
+            contentButton.Command = new Command(async (parameter) => await DisplayAlertAsync("Command", "Executed", "OK"), parameter => parameter is null || (bool)parameter);
 
             contentButton.PropertyChanged += ContentButtonPropertyChanged;
 

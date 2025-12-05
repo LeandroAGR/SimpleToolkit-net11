@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <shell:SimpleShell
     x:Class="Playground.Original.PlaygroundAppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"

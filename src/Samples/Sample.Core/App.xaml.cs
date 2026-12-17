@@ -1,4 +1,5 @@
-﻿namespace Sample.Core;
+﻿
+namespace Sample.Core;
 
 public partial class App : Application
 {

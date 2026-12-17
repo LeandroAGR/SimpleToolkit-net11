@@ -175,24 +175,18 @@ internal class SimpleOnApplyWindowInsetsListener(Guid windowId, Action<Guid, Thi
 
     public WindowInsetsCompat? OnApplyWindowInsets(AView? v, WindowInsetsCompat? insets)
     {
-        if (insets == null)
-            return null;
-
-        var barsInsets = insets.GetInsets(WindowInsetsCompat.Type.SystemBars());
+        var barsInsets = insets?.GetInsets(WindowInsetsCompat.Type.SystemBars());
         var density = DeviceDisplay.MainDisplayInfo.Density;
 
-        if (barsInsets != null)
-        {
-            action?.Invoke(
-                windowId,
-                new Thickness(
-                    barsInsets.Left / density,
-                    barsInsets.Top / density,
-                    barsInsets.Right / density,
-                    barsInsets.Bottom / density));
-        }
+        action?.Invoke(
+            windowId,
+            new Thickness(
+                barsInsets?.Left / density ?? 0,
+                barsInsets?.Top / density ?? 0,
+                barsInsets?.Right / density ?? 0,
+                barsInsets?.Bottom / density ?? 0));
 
-        return ViewCompat.OnApplyWindowInsets(v, insets.Inset(barsInsets));
+        return ViewCompat.OnApplyWindowInsets(v, insets?.Inset(barsInsets));
     }
 }
 

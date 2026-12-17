@@ -25,11 +25,8 @@ public static partial class WindowExtensions
 
         PageHandler.Mapper.PrependToMapping(DisplayContentBehindBarsKey, (handler, page) =>
         {
-            if(page is ContentPage contentPage)
+            if (page is ContentPage contentPage)
                 contentPage.SafeAreaEdges = SafeAreaEdges.None;
-            //Untested, original code was this
-            //if (page is BindableObject bindablePage)
-            //    Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific.Page.SetUseSafeArea(bindablePage, false);
         });
 
         PageHandler.Mapper.AppendToMapping(Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific.Page.SafeAreaInsetsProperty.PropertyName, (handler, page) =>

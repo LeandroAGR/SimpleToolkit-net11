@@ -1,4 +1,5 @@
-﻿using Microsoft.Maui.Handlers;
+﻿using Microsoft.Maui;
+using Microsoft.Maui.Handlers;
 
 namespace SimpleToolkit.Core.Handlers;
 

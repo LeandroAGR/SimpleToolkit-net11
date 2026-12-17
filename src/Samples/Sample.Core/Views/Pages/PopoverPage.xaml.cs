@@ -9,10 +9,10 @@ public partial class PopoverPage : ContentPage
 		InitializeComponent();
 	}
 
-	private void ButtonClicked(object sender, EventArgs e)
+	private void ButtonClicked(object? sender, EventArgs e)
 	{
 		var button = sender as Button;
 
-		button.ShowAttachedPopover();
+		button?.ShowAttachedPopover();
 	}
 }

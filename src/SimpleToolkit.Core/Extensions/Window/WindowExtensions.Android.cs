@@ -28,7 +28,7 @@ public static partial class WindowExtensions
     {
         WindowHandler.Mapper.AppendToMapping("DisplayContentBehindBars", (handler, window) =>
         {
-            if (handler.PlatformView is AppCompatActivity activity && activity.Window is {} activityWindow)
+            if (handler.PlatformView is AppCompatActivity activity && activity.Window is { } activityWindow)
                 WindowCompat.SetDecorFitsSystemWindows(activityWindow, false);
 
             window.SetStatusBarAppearance();
@@ -41,11 +41,11 @@ public static partial class WindowExtensions
             if (window is not Element elmentWindow)
                 return;
 
-            if (activity?.Window?.DecorView is ViewGroup decorView && decorView.GetChildAt(0) is {} decorViewChild)
+            if (activity?.Window?.DecorView is ViewGroup decorView && decorView.GetChildAt(0) is { } decorViewChild)
             {
                 // If I use just activity.Window.DecorView, set colors of the bars are overridden.
                 ViewCompat.SetOnApplyWindowInsetsListener(
-                    decorViewChild, 
+                    decorViewChild,
                     new SimpleOnApplyWindowInsetsListener(elmentWindow.Id, InvokeListenersIfChanged));
             }
 
@@ -104,7 +104,7 @@ public static partial class WindowExtensions
     /// <param name="lightElements">Whether text and icons should be light or dark.</param>
     public static void SetStatusBarAppearance(this IWindow window, Color? color = null, bool? lightElements = null)
     {
-        if (window.Handler?.PlatformView is not AppCompatActivity activity || activity.Window is not {} activityWindow)
+        if (window.Handler?.PlatformView is not AppCompatActivity activity || activity.Window is not { } activityWindow)
             return;
 
         var windowInsetController = WindowCompat.GetInsetsController(activityWindow, activityWindow.DecorView);
@@ -139,7 +139,7 @@ public static partial class WindowExtensions
     /// <param name="lightElements">Whether text and icons should be light or dark.</param>
     public static void SetNavigationBarAppearance(this IWindow window, Color? color = null, bool? lightElements = null)
     {
-        if (window.Handler?.PlatformView is not AppCompatActivity activity || activity.Window is not {} activityWindow)
+        if (window.Handler?.PlatformView is not AppCompatActivity activity || activity.Window is not { } activityWindow)
             return;
 
         var windowInsetController = WindowCompat.GetInsetsController(activityWindow, activityWindow.DecorView);
@@ -173,18 +173,24 @@ internal class SimpleOnApplyWindowInsetsListener(Guid windowId, Action<Guid, Thi
     private readonly Guid windowId = windowId;
     private readonly Action<Guid, Thickness> action = action;
 
-    public WindowInsetsCompat OnApplyWindowInsets(AView v, WindowInsetsCompat insets)
+    public WindowInsetsCompat? OnApplyWindowInsets(AView? v, WindowInsetsCompat? insets)
     {
+        if (insets == null)
+            return null;
+
         var barsInsets = insets.GetInsets(WindowInsetsCompat.Type.SystemBars());
         var density = DeviceDisplay.MainDisplayInfo.Density;
 
-        action?.Invoke(
-            windowId,
-            new Thickness(
-                barsInsets.Left / density,
-                barsInsets.Top / density,
-                barsInsets.Right / density,
-                barsInsets.Bottom / density));
+        if (barsInsets != null)
+        {
+            action?.Invoke(
+                windowId,
+                new Thickness(
+                    barsInsets.Left / density,
+                    barsInsets.Top / density,
+                    barsInsets.Right / density,
+                    barsInsets.Bottom / density));
+        }
 
         return ViewCompat.OnApplyWindowInsets(v, insets.Inset(barsInsets));
     }

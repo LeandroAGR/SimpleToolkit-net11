@@ -31,7 +31,7 @@ public partial class AppShell : SimpleToolkit.SimpleShell.SimpleShell
         rootContainer.Padding = safeAreaPadding;
     }
 
-    private async void ShellItemButtonClicked(object sender, EventArgs e)
+    private async void ShellItemButtonClicked(object? sender, EventArgs e)
     {
         var button = sender as Button;
         var shellItem = button?.BindingContext as BaseShellItem;

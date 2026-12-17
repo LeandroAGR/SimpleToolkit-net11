@@ -9,9 +9,7 @@
     x:Name="scaffold">
 
     <ContentView.Content>
-        <Grid
-            RowDefinitions="auto, *"
-            CompressedLayout.IsHeadless="True">
+        <Grid RowDefinitions="auto, *">
             <Grid
                 x:Name="topBar"
                 ColumnDefinitions="50, *, 50"
@@ -32,15 +30,13 @@
 
                 <ContentView
                     x:Name="titleContent"
-                    Grid.Column="1"
-                    CompressedLayout.IsHeadless="True"/>
+                    Grid.Column="1" />
             </Grid>
 
             <ContentView
                 x:Name="pageContent"
                 Content="{Binding Source={x:Reference scaffold}, Path=PageContent, x:DataType={x:Type controls:TopBarScaffold}}"
-                Grid.Row="1"
-                CompressedLayout.IsHeadless="True"/>
+                Grid.Row="1" />
         </Grid>
     </ContentView.Content>
 </ContentView>

@@ -19,12 +19,12 @@
         <converters:NullToFalseConverter x:Key="NullToFalseConverter" />
     </simpleShell:SimpleShell.Resources>
 
-    <controls:BadgeShellContent
+    <ShellContent
         Title="First"
         ContentTemplate="{DataTemplate pages:FirstRootPage}"
         Route="FirstRootPage" />
 
-    <controls:BadgeShellContent
+    <ShellContent
         Title="Second"
         ContentTemplate="{DataTemplate pages:SecondRootPage}"
         Route="SecondRootPage"
@@ -48,7 +48,7 @@
                 BindableLayout.ItemsSource="{Binding ShellContents, Source={x:Reference thisShell}, x:DataType={x:Type simpleShell:SimpleShell}}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate
-                        x:DataType="controls:BadgeShellContent">
+                        x:DataType="ShellContent">
                         <Grid>
                             <Button
                                 Clicked="ShellItemButtonClicked"

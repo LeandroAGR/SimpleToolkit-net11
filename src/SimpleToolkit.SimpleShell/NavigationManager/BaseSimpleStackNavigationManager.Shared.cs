@@ -54,7 +54,7 @@ public abstract partial class BaseSimpleStackNavigationManager(
     {
         AlreadyNavigated = true;
 
-        IReadOnlyList<IView> newPageStack = [.. args.NavigationStack];
+        IReadOnlyList<IView> newPageStack = (IView[])[.. args.NavigationStack];
         var previousNavigationStack = NavigationStack;
         var previousNavigationStackCount = previousNavigationStack.Count;
         bool initialNavigation = NavigationStack.Count == 0;

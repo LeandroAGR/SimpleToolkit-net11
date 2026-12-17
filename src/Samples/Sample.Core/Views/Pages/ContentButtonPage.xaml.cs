@@ -7,7 +7,7 @@ public partial class ContentButtonPage : ContentPage
 		InitializeComponent();
 	}
 
-	private void StarButtonClicked(object sender, EventArgs args)
+	private void StarButtonClicked(object? sender, EventArgs args)
 	{
 
 	}

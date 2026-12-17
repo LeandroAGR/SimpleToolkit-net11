@@ -1,5 +1,3 @@
-using Sample.SimpleShellTopBar.Views.Controls;
-
 namespace Sample.SimpleShellTopBar.Views.Pages;
 
 public partial class SecondRootPage : ContentPage
@@ -11,9 +9,9 @@ public partial class SecondRootPage : ContentPage
 		InitializeComponent();
 	}
 
-	private void ButtonClicked(object sender, EventArgs e)
+	private void ButtonClicked(object? sender, EventArgs e)
 	{
-		if ((Shell.Current as AppShell)?.ShellContents.FirstOrDefault((s) => s.Route == "SecondRootPage") is BadgeShellContent badgeShellContent)
+		if ((Shell.Current as AppShell)?.ShellContents.FirstOrDefault((s) => s.Route == "SecondRootPage") is ShellContent badgeShellContent)
 		{
 			var number = random.Next(0, 10);
 			badgeShellContent.BadgeText = number == 0 ? null : number.ToString();

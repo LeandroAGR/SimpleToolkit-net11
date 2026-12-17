@@ -26,7 +26,7 @@ public partial class AppShell : SimpleToolkit.SimpleShell.SimpleShell
         tabHostView.SelectedIndex = ShellSections.ToList().IndexOf(CurrentShellSection);
     }
 
-    private async void SelectedTabIndexChanged(object sender, SelectedPositionChangedEventArgs e)
+    private async void SelectedTabIndexChanged(object? sender, SelectedPositionChangedEventArgs e)
     {
         if (e.SelectedPosition is not int position)
             return;

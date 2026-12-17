@@ -7,7 +7,7 @@ public partial class FirstRootPage : ContentPage
 		InitializeComponent();
 	}
 
-    private async void ButtonClicked(object sender, EventArgs e)
+    private async void ButtonClicked(object? sender, EventArgs e)
     {
 		await Shell.Current.GoToAsync(nameof(FirstDetailPage));
     }

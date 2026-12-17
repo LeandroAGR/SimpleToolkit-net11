@@ -20,13 +20,16 @@ public static partial class WindowExtensions
         LayoutHandler.Mapper.PrependToMapping(DisplayContentBehindBarsKey, (handler, layout) =>
         {
             if (layout is Layout realLayout)
-                realLayout.IgnoreSafeArea = true;
+                realLayout.SafeAreaEdges = SafeAreaEdges.None;
         });
 
         PageHandler.Mapper.PrependToMapping(DisplayContentBehindBarsKey, (handler, page) =>
         {
-            if (page is BindableObject bindablePage)
-                Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific.Page.SetUseSafeArea(bindablePage, false);
+            if(page is ContentPage contentPage)
+                contentPage.SafeAreaEdges = SafeAreaEdges.None;
+            //Untested, original code was this
+            //if (page is BindableObject bindablePage)
+            //    Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific.Page.SetUseSafeArea(bindablePage, false);
         });
 
         PageHandler.Mapper.AppendToMapping(Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific.Page.SafeAreaInsetsProperty.PropertyName, (handler, page) =>

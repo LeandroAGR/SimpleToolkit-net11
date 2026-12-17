@@ -16,7 +16,7 @@ namespace Playground.Original.Views.Pages
         {
             InitializeComponent();
 
-            contentButton.Command = new Command(parameter => DisplayAlert("Command", "Executed", "OK"), parameter => parameter is null || (bool)parameter);
+            contentButton.Command = new Command(parameter => DisplayAlertAsync("Command", "Executed", "OK"), parameter => parameter is null || (bool)parameter);
 
             contentButton.PropertyChanged += ContentButtonPropertyChanged;
 
@@ -52,12 +52,12 @@ namespace Playground.Original.Views.Pages
             variableContentLabel.Text = variableContentLabel.Text == ShortText ? WideText : ShortText;
         }
 
-        private void ChangeButtonClicked(object sender, EventArgs e)
+        private void ChangeButtonClicked(object? sender, EventArgs e)
         {
             UpdateIsEnabled(!contentButton.IsEnabled);
         }
 
-        private void ChangeCommandParameterButtonClicked(object sender, EventArgs e)
+        private void ChangeCommandParameterButtonClicked(object? sender, EventArgs e)
         {
             UpdateCommandParameter(!commandParameter);
         }

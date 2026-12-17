@@ -132,7 +132,7 @@ public partial class ContainersShell : SimpleShell
         return $"Parent: {hasParent}; Children: {navHostChildrenCount}";
     }
 
-    private async void ShellItemButtonClicked(object sender, EventArgs e)
+    private async void ShellItemButtonClicked(object? sender, EventArgs e)
     {
         var button = sender as Button;
 
@@ -144,48 +144,48 @@ public partial class ContainersShell : SimpleShell
             await GoToAsync($"///{shellItem.Route}", true);
     }
 
-    private async void BackButtonClicked(object sender, EventArgs e)
+    private async void BackButtonClicked(object? sender, EventArgs e)
     {
         await GoToAsync("..");
     }
 
-    private async void RecreateItemContainerClicked(object sender, EventArgs e)
+    private async void RecreateItemContainerClicked(object? sender, EventArgs e)
     {
         SimpleShell.SetShellGroupContainerTemplate(shellItem, CreateContainer($"Item Container: {++itemContainerIndex}"));
         await UpdateStatsDelayed();
     }
 
-    private async void ClearItemContainerClicked(object sender, EventArgs e)
+    private async void ClearItemContainerClicked(object? sender, EventArgs e)
     {
         SimpleShell.SetShellGroupContainerTemplate(shellItem, null);
         await UpdateStatsDelayed();
     }
 
-    private async void RecreateFirstTabContainerClicked(object sender, EventArgs e)
+    private async void RecreateFirstTabContainerClicked(object? sender, EventArgs e)
     {
         SimpleShell.SetShellGroupContainerTemplate(firstTab, CreateContainer($"First Tab Container: {++firstTabContainerIndex}"));
         await UpdateStatsDelayed();
     }
 
-    private async void ClearFirstTabContainerClicked(object sender, EventArgs e)
+    private async void ClearFirstTabContainerClicked(object? sender, EventArgs e)
     {
         SimpleShell.SetShellGroupContainerTemplate(firstTab, null);
         await UpdateStatsDelayed();
     }
 
-    private async void RecreateSecondTabContainerClicked(object sender, EventArgs e)
+    private async void RecreateSecondTabContainerClicked(object? sender, EventArgs e)
     {
         SimpleShell.SetShellGroupContainerTemplate(secondTab, CreateContainer($"Second Tab Container: {++secondTabContainerIndex}"));
         await UpdateStatsDelayed();
     }
 
-    private async void ClearSecondTabContainerClicked(object sender, EventArgs e)
+    private async void ClearSecondTabContainerClicked(object? sender, EventArgs e)
     {
         SimpleShell.SetShellGroupContainerTemplate(secondTab, null);
         await UpdateStatsDelayed();
     }
 
-    private void RefreshClicked(object sender, EventArgs e)
+    private void RefreshClicked(object? sender, EventArgs e)
     {
         UpdateStats();
     }

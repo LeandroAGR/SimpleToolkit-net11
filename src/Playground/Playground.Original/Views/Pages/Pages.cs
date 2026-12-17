@@ -10,7 +10,7 @@ public class GrayPage : BasePage
     public GrayPage() : base(
         "Gray Page",
         Colors.Gray,
-        [
+        (PageButton[])[
             new PageButton("🐚 Recreate SimpleShell", static () => (App.Current as App)?.RefreshShell(AppShellType.Playground)),
             new PageButton("🐚 Recreate Shell", static () => (App.Current as App)?.RefreshShell(AppShellType.Normal)),
             new PageButton("🐚 Recreate ContainersShell", static () => (App.Current as App)?.RefreshShell(AppShellType.Containers)),
@@ -34,7 +34,7 @@ public class YellowPage : BasePage
     public YellowPage() : base(
         "Yellow Page",
         Colors.Goldenrod,
-        [
+        (PageButton[])[
             new PageButton("Go to first detail page", static async () => await Shell.Current.GoToAsync(nameof(FirstYellowDetailPage), true)),
             new PageButton("Go to second detail page", static async () => await Shell.Current.GoToAsync($"/{nameof(FirstYellowDetailPage)}/{nameof(SecondYellowDetailPage)}", true)),
         ])
@@ -59,7 +59,7 @@ public class FirstYellowDetailPage : BasePage
     public FirstYellowDetailPage() : base(
         "First Yellow Detail Page",
         Colors.Goldenrod,
-        [
+        (PageButton[])[
             new PageButton("Go to second detail page", static async () => await Shell.Current.GoToAsync(nameof(SecondYellowDetailPage), true)),
         ])
     { }
@@ -76,7 +76,7 @@ public class SecondYellowDetailPage : BasePage
     public SecondYellowDetailPage() : base(
         "Second Yellow Detail Page",
         Colors.Goldenrod,
-        [
+        (PageButton[])[
             new PageButton("Go to root page", static async () => await Shell.Current.Navigation.PopToRootAsync()),
             new PageButton("Go to third detail page", static async () => await Shell.Current.GoToAsync(nameof(ThirdYellowDetailPage), true)),
             new PageButton("Go to fourth detail page", static async () => await Shell.Current.GoToAsync(nameof(FourthYellowDetailPage), false)),
@@ -88,7 +88,7 @@ public class FourthYellowDetailPage : BasePage
     public FourthYellowDetailPage() : base(
         "Fourth Yellow Detail Page",
         Colors.Goldenrod,
-        [
+        (PageButton[])[
             new PageButton("Twice back", static async () => await Shell.Current.GoToAsync($"../..", true)),
             new PageButton("Go to green page", static async () => await Shell.Current.GoToAsync($"//{nameof(GreenPage)}", true)),
             new PageButton("Go to green detail page", static async () => await Shell.Current.GoToAsync($"//{nameof(GreenPage)}/{nameof(FirstGreenDetailPage)}", true)),
@@ -101,7 +101,7 @@ public class ThirdYellowDetailPage : BasePage
     public ThirdYellowDetailPage() : base(
         "Third Yellow Detail Page",
         Colors.Goldenrod,
-        [
+        (PageButton[])[
             new PageButton("Twice back", static async () => await Shell.Current.GoToAsync($"../..", true)),
             new PageButton("Go to green page", static async () => await Shell.Current.GoToAsync($"//{nameof(GreenPage)}", true)),
         ])
@@ -115,7 +115,7 @@ public class GreenPage : BasePage
     public GreenPage() : base(
         "Green Page",
         Colors.ForestGreen,
-        [
+        (PageButton[])[
             new PageButton("Go to first detail page", static async () => await Shell.Current.GoToAsync(nameof(FirstGreenDetailPage))),
             new PageButton("Go to second yellow detail page", static async () => await Shell.Current.GoToAsync($"//{nameof(YellowPage)}/{nameof(FirstYellowDetailPage)}/{nameof(SecondYellowDetailPage)}")),
         ]) { }
@@ -126,7 +126,7 @@ public class FirstGreenDetailPage : BasePage
     public FirstGreenDetailPage() : base(
         "First Green Detail Page",
         Colors.ForestGreen,
-        [
+        (PageButton[])[
             new PageButton("Go to red page", static async () => await Shell.Current.GoToAsync($"//{nameof(RedPage)}")),
         ])
     { }

@@ -33,7 +33,7 @@ public class BasePage : ContentPage
 
 public class HomePage : BasePage
 {
-    public HomePage() : base("Home Page", [DetailButton()]) { }
+    public HomePage() : base("Home Page", (IView[])[DetailButton()]) { }
 
     private static Button DetailButton()
     {
